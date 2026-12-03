@@ -9,8 +9,8 @@ permissions:
 jobs:
   device-ipa:
     name: Build unsigned device IPA
-    runs-on: macos-latest
-    timeout-minutes: 45
+    runs-on: macos-13
+    timeout-minutes: 180
 
     steps:
       - name: Checkout
