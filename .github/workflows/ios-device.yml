@@ -41,6 +41,14 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             build
 
+      - name: Ad-hoc sign the app
+        working-directory: ios/PhoneBox
+        run: |
+          set -eu
+          app="build/Build/Products/Release-iphoneos/PhoneBox.app"
+          codesign --force --deep --sign - --timestamp=none "$app"
+          codesign -dv --verbose=4 "$app"
+
       - name: Verify bundle contents
         working-directory: ios/PhoneBox
         run: |
