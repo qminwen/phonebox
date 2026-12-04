@@ -9,7 +9,7 @@ permissions:
 jobs:
   device-ipa:
     name: Build unsigned device IPA
-    runs-on: macos-13
+    runs-on: macos-15-intel
     timeout-minutes: 180
 
     steps:
